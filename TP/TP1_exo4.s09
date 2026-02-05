@@ -1,0 +1,33 @@
+		ORG	$0
+		LDX	#MSG
+		LDY	#$1200
+
+BCL		LDA	,X		
+		CMPA	#$FF
+		BEQ	FIN
+
+		JSR	CRYPT
+		STA	,Y
+		LEAY	1,Y
+
+		LEAX	1,X
+		BRA	BCL
+FIN		SWI
+
+
+CRYPT		LDB	#$0
+		
+RETOUR	ROLA
+		BCC	DECREMENTE
+RET		INCB
+		
+		CMPB	#$4
+		BNE	RETOUR
+		RTS
+
+DECREMENTE	DECA
+		BRA	RET
+
+		ORG	$1100
+MSG		FCB $A2,'M','A','m','a','N','o','O','E','n','S','i','7',$98,$BF,$FF
+		END

@@ -1,0 +1,44 @@
+n1	 	EQU 	$30
+n2 	 	EQU 	$31
+cmpt 	 	EQU 	$32
+
+soustract 	EQU 	$33
+quotient 	EQU 	$34
+reste 	EQU 	$35
+
+ 		ORG 	$50
+ 		LDX 	#$1100
+ 		LDY 	n2
+
+bcl 		LDA 	n1
+ 		SUBA 	soustract
+ 		CMPA 	n2
+
+ 		BLT 	FIN
+ 		STA 	n1
+ 		LDB 	n2
+
+ 		CLRA
+ 		LDA 	cmpt
+ 		INC 	cmpt
+iter 		LSLB
+ 		LSL 	cmpt
+ 		STB 	,X+
+
+ 		CMPB 	n1
+ 		BLS 	iter
+ 		LSRB
+ 		LSR 	cmpt
+ 		STB 	soustract
+ 		LDA 	quotient
+
+ 		ADDA 	cmpt
+ 		STA 	quotient
+ 		CLR 	cmpt
+
+ 		BRA 	bcl
+FIN 		STA 	reste
+ 		SWI
+
+ 		ORG 	$30
+ 		FCB 	47,5

@@ -1,0 +1,39 @@
+    		ORG $1100
+
+DEBUT    	LDX #Message         
+    		LDY #MesPar          
+
+BCL		LDA ,X+              ; Charger l'octet de données
+    		JSR CALC_PARITY      
+    		STA ,Y+              
+    		LDA ,-X              
+    		STA ,Y+              
+
+    		LEAX                 
+    		CMPX #$00       	   
+    		BNE BCL              
+
+    		LDA #$00             ; Marque de fin du message "< 00 >"
+    		STA ,Y
+
+    		SWI                  
+
+
+CALC_PARITE	LDA ,X               
+    		LDB #$0             
+
+BCL_PARITE	LSRA                ; Décaler à droite pour vérifier le bit de poids faible
+    		BCC INCREMENTE	  ; Sauter si le bit est 0
+    		INCB                ; Incrémenter B si le bit est 1
+
+INCREMENTE  CMPA #$0            ; Vérifier si A est à 0
+    		BNE BCL_PARITE      ; Boucler si non
+
+    		                 ; Transférer le résultat de B à A
+    		ANDA #$01           ; Garder seulement le bit de parité
+    		RTS
+
+Message	FCB $12, $34, $56, $78, $9A, $BC, $DE, $F0, $00  ;
+
+
+MesPar	FCB $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, ...

@@ -1,0 +1,40 @@
+		ORG	$0
+		LDX	#Message
+		LDY	#$1200
+
+BCL		LDA	,X
+		STA	,Y
+		CMPA	#$0
+		BEQ	FIN
+
+		LEAY	1,Y
+		JSR	PARITE
+		STB	,Y
+
+		LEAX	1,X
+		LEAY	1,Y
+		BRA	BCL
+FIN		SWI
+
+
+PARITE	LDB	#$0
+BCL1		LSRA
+		BCS	INCREMENTE
+
+RETOUR	CMPA	#$0
+		BNE	BCL1
+		RTS
+
+INCREMENTE	INCB
+		BRA	RETOUR
+
+		ORG	$1100
+Message	FCB	$12,$34,$30,$15,$03,$16,$02,$14,$00
+		END
+
+		ORG	$1200
+MesPar	FCB	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+		END
+
+
+

@@ -1,0 +1,35 @@
+		ORG	$1100
+
+N1		FDB	47
+N2		FDB	5
+Q		FDB	0
+R		FDB	0
+
+		LDX	#N1
+		LDY	#N2
+		LDD	0,X
+
+		LDU	0,Y
+		CLRB
+		CLRA
+
+		LDX	#Q
+BCL		LSRA
+		ASRB
+
+		ASRA
+		ADDD	0,Y
+		CMPD	0,X
+
+		BCS	DECREMENTE
+		SUBD	0,Y
+		INCA
+
+DECREMENTE	DECB
+		BNE	BCL
+		STD 0,X
+
+		LDX	#R
+		STD	0,X
+
+		SWI

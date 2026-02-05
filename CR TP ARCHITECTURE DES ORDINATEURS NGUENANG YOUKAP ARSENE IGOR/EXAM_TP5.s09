@@ -1,0 +1,45 @@
+IRQMASK	EQU	$10  
+    		ORG	$C000
+    		LDS 	#$100
+    		LDX 	#FCT_IRQ
+    		STX 	$DFF8      
+		LDX	#FCT_FIRQ
+		STX 	$DFF6
+		LDX	#FCT_NMI
+		STX	$DFFC
+		ANDCC #0  
+          
+    		LDX 	#$50
+    		LDA 	#16
+    		STA 	,X
+    		LDY 	#$8000
+		LDB	#$0
+
+BCL		CMPB	#10
+		BEQ	FIN
+		LDA 	,X       
+    		STA 	,Y     
+    		BRA 	BCL  
+
+SWI_IRQ	LDD	#$1122
+		RTI
+
+		
+FCT_IRQ   	LDA 	,X       
+		INCA 	        
+    		STA 	,X 
+		INCB      
+		RTI            
+
+FCT_FIRQ    LDA 	,X        
+    		DECA 	        
+    		STA 	,X 
+		INCB  
+		RTI     
+
+FCT_NMI	LDA	#16
+		STA	,X
+		RTI   
+
+FIN		ORCC	#0
+		SWI

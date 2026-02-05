@@ -1,0 +1,60 @@
+
+
+		ORG $9F00
+NBMaj		EQU $A010
+NBMin		EQU $A011
+NBChiffre	EQU $A012
+
+	CLRB
+	STB	NBChiffre
+	STB	NBMaj
+	STB	NBMin
+	LDX	#msg
+Bcl	LDA	,x+
+	CMPA	#$00
+	LBEQ	FIN
+
+	LDY	#NBChiffre
+	JSR	identcarac1
+	JSR	modcompteur
+
+bcl1	LDY	#NBMin
+	JSR	identcarac2
+	JSR	modcompteur
+
+bcl2	LDY	#NBMaj
+	JSR	identcarac3
+	JSR	modcompteur
+
+bcl3	BRA	Bcl
+FIN	NOP
+
+modcompteur	LDB	,y
+		INCB
+		STB	,y
+		RTS
+
+identcarac1	CMPA	#$30
+		BLT	Bcl
+		CMPA	#$39
+		BHI	bcl1
+		RTS
+
+identcarac2 CMPA	#$41
+		BLT	Bcl
+		CMPA	#$5B
+		BLS	bcl2
+		RTS
+
+identcarac3	CMPA	#$61
+		BLE	Bcl
+		CMPA	#$7B	
+		BHI	bcl3
+		RTS
+
+
+* localisation et initialisation du message
+	ORG	$9FC0
+msg	FCB 	'G','o','o','d',$20,'M','o','r','n','i','n','g',' ','E','N','S','I','M',$20,'2','0','2','4',$00
+*msg	FCB	$10,$20,$30,$31,$32,$00
+	NOP
